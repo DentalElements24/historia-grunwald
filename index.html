@@ -132,6 +132,7 @@ nav button.answered{border-color:var(--accent);color:var(--accent)}
 .qin{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
 .tip{margin:0;background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 14px}
 @media (prefers-reduced-motion:no-preference){.opt,.btn,nav button{transition:background .15s,border-color .15s}}
+.lcard img.map{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
 .lcard{display:flex;flex-direction:column;gap:10px;line-height:1.55}
 .lcard p,.lcard ul,.lcard ol{margin:0}.lcard li{margin:4px 0}
 ul.tl{list-style:none;padding:0;border-left:3px solid var(--accent);margin-left:6px}
@@ -224,6 +225,9 @@ const UI = {
 
 // ===== Inhalte: Lernkarten, Übungen, Test (PL/DE) =====
 const CARDS = [
+{ t:{pl:"Mapa: zakon i jego sąsiedzi (ok. 1410)",de:"Karte: Der Orden und seine Nachbarn (um 1410)"},
+  b:{pl:`<a href="karte.png" target="_blank" rel="noopener"><img class="map" src="karte.png" alt="Mapa: państwo zakonne i sąsiedzi około 1410 roku"></a><p class="note">Dotknij mapy, żeby ją powiększyć. Mapa jest po niemiecku – polskie nazwy znajdziesz w karcie „Nazwy miejsc”.</p><ul><li><b>Żółty</b> – zakon krzyżacki: Prusy z Pomorzem Gdańskim i ziemią chełmińską, Nowa Marchia; jaśniej: Inflanty.</li><li><b>Kreskowany</b> – Żmudź: leżała między Prusami a Inflantami, dlatego zakon tak bardzo jej chciał.</li><li><b>Czerwony</b> – Polska, <b>jasnoczerwony</b> – Mazowsze, <b>zielony</b> – Litwa.</li><li><b>Czerwona linia</b> – droga wojska z Czerwińska pod Grunwald.</li></ul>`,
+     de:`<a href="karte.png" target="_blank" rel="noopener"><img class="map" src="karte.png" alt="Karte: Ordensstaat und Nachbarn um 1410"></a><p class="note">Tippe auf die Karte, um sie groß zu öffnen.</p><ul><li><b>Gelb</b> – Deutscher Orden: Preußen mit Pommerellen und Kulmerland, Neumark; heller: Livland.</li><li><b>Schraffiert</b> – Samogitien: lag zwischen Preußen und Livland, deshalb wollte der Orden es unbedingt.</li><li><b>Rot</b> – Polen, <b>hellrot</b> – Masowien, <b>grün</b> – Litauen.</li><li><b>Rote Linie</b> – Weg des Heeres von Czerwińsk nach Grunwald.</li></ul>`}},
 { t:{pl:"Zakon krzyżacki",de:"Der Deutsche Orden"},
   b:{pl:`<p>Zakon krzyżacki (Krzyżacy) był <b>chrześcijańskim zakonem rycerskim</b>. Powstał w czasie wypraw krzyżowych i łączył zadania religijne z wojskowymi.</p><p>Rycerze nosili <b>biały płaszcz z czarnym krzyżem</b>.</p><p>W zakonie byli nie tylko Niemcy – w jego wojskach walczyli też rycerze i żołnierze z innych krajów Europy.</p><p>Z czasem zakon stał się wielką siłą polityczną i wojskową.</p>`,
      de:`<p>Der Deutsche Orden war ein <b>christlicher Ritterorden</b>. Er entstand in der Zeit der Kreuzzüge und verband religiöse mit militärischen Aufgaben.</p><p>Seine Ritter trugen einen <b>weißen Mantel mit schwarzem Kreuz</b>.</p><p>Der Orden hatte nicht nur deutsche Mitglieder – zu seinen Truppen gehörten auch Ritter und Soldaten aus anderen Teilen Europas.</p><p>Mit der Zeit wurde er zu einer großen politischen und militärischen Macht.</p>`}},
@@ -296,7 +300,7 @@ const CARDS = [
 
 const PF = {pl:["Prawda","Fałsz"],de:["Richtig","Falsch"]};
 const UNITS = [
- { title:{pl:"Zakon krzyżacki w Prusach",de:"Der Orden in Preußen"}, cards:[0,1,2], qs:[
+ { title:{pl:"Zakon krzyżacki w Prusach",de:"Der Orden in Preußen"}, cards:[0,1,2,3], qs:[
   {type:"single", q:{pl:"Jaki strój nosili rycerze zakonu krzyżackiego?",de:"Was trugen die Ritter des Deutschen Ordens?"},
    options:[{t:{pl:"biały płaszcz z czarnym krzyżem",de:"weißen Mantel mit schwarzem Kreuz"},ok:1},{t:{pl:"czerwony płaszcz z białym krzyżem",de:"roten Mantel mit weißem Kreuz"},ok:0},{t:{pl:"czarny płaszcz ze złotym krzyżem",de:"schwarzen Mantel mit goldenem Kreuz"},ok:0}],
    tip:{pl:"Biały płaszcz, czarny krzyż – tak wyglądają Krzyżacy na obrazie Matejki.",de:"Weißer Mantel, schwarzes Kreuz – so sieht man die Ordensritter auch auf Matejkos Bild."}},
@@ -316,7 +320,7 @@ const UNITS = [
    options:[{t:{pl:"podbojami",de:"durch Eroberungen"},ok:1},{t:{pl:"budową zamków",de:"durch Burgenbau"},ok:1},{t:{pl:"wygraną bitwą pod Grunwaldem",de:"durch den Sieg bei Grunwald"},ok:0},{t:{pl:"umowami i zakupami ziem",de:"durch Verträge und Käufe"},ok:1},{t:{pl:"osadnictwem nowych mieszkańców",de:"durch Ansiedlung neuer Bewohner"},ok:1}],
    tip:{pl:"Pod Grunwaldem zakon przegrał – to go osłabiło, nie wzmocniło.",de:"Bei Grunwald verlor der Orden – das schwächte ihn."}}]},
 
- { title:{pl:"Polska, Litwa i przyczyny wojny",de:"Polen, Litauen und die Kriegsursachen"}, cards:[3,4,5], qs:[
+ { title:{pl:"Polska, Litwa i przyczyny wojny",de:"Polen, Litauen und die Kriegsursachen"}, cards:[4,5,6,0], qs:[
   {type:"single", q:{pl:"Co zawarto w 1385 roku?",de:"Was wurde 1385 geschlossen?"},
    options:[{t:{pl:"pokój toruński",de:"der Frieden von Thorn"},ok:0},{t:{pl:"unię w Krewie",de:"die Union von Krewo"},ok:1},{t:{pl:"rozejm z zakonem",de:"ein Waffenstillstand mit dem Orden"},ok:0}],
    tip:{pl:"1385 Krewo – początek związku Polski i Litwy.",de:"1385 Krewo – Beginn der Verbindung von Polen und Litauen."}},
@@ -335,6 +339,9 @@ const UNITS = [
   {type:"single", q:{pl:"Gdzie leży Żmudź?",de:"Wo liegt Samogitien?"},
    options:[{t:{pl:"na Pomorzu",de:"in Pommern"},ok:0},{t:{pl:"w północno-zachodniej Litwie",de:"im Nordwesten Litauens"},ok:1},{t:{pl:"na Mazowszu",de:"in Masowien"},ok:0}],
    tip:{pl:"Żmudź = Samogitien, dziś północno-zachodnia Litwa.",de:"Samogitien = Żmudź, heute Nordwest-Litauen."}},
+  {type:"single", q:{pl:"Spójrz na mapę: która kraina leżała między Prusami a Inflantami?",de:"Schau auf die Karte: Welches Gebiet lag zwischen Preußen und Livland?"},
+   options:[{t:{pl:"Żmudź",de:"Samogitien"},ok:1},{t:{pl:"Mazowsze",de:"Masowien"},ok:0},{t:{pl:"Nowa Marchia",de:"die Neumark"},ok:0}],
+   tip:{pl:"Żmudź rozdzielała ziemie zakonu – dlatego zakon chciał ją mieć.",de:"Samogitien trennte die Ordensgebiete – deshalb wollte der Orden es haben."}},
   {type:"single", q:{pl:"Dlaczego zakon tak bardzo chciał Żmudzi?",de:"Warum wollte der Orden Samogitien unbedingt haben?"},
    options:[{t:{pl:"bo łączyła jego ziemie w Prusach i w Inflantach",de:"weil es seine Gebiete in Preußen und Livland verband"},ok:1},{t:{pl:"bo była tam stolica Polski",de:"weil dort Polens Hauptstadt lag"},ok:0},{t:{pl:"bo leżała nad Morzem Czarnym",de:"weil es am Schwarzen Meer lag"},ok:0}],
    tip:{pl:"Żmudź była „dziurą” między Prusami a Inflantami.",de:"Samogitien war die „Lücke“ zwischen Preußen und Livland."}},
@@ -342,7 +349,7 @@ const UNITS = [
    options:[{t:{pl:"bitwa pod Koronowem",de:"die Schlacht bei Koronowo"},ok:0},{t:{pl:"powstanie na Żmudzi w maju 1409",de:"der Aufstand in Samogitien im Mai 1409"},ok:1},{t:{pl:"unia w Krewie",de:"die Union von Krewo"},ok:0}],
    tip:{pl:"Witold wsparł powstanie, Polska stanęła po stronie Litwy – i zakon wypowiedział wojnę.",de:"Vytautas unterstützte den Aufstand, Polen stand zu Litauen – und der Orden erklärte den Krieg."}}]},
 
- { title:{pl:"Początek wojny i marsz",de:"Kriegsbeginn und Marsch"}, cards:[6,7,8,9], qs:[
+ { title:{pl:"Początek wojny i marsz",de:"Kriegsbeginn und Marsch"}, cards:[7,8,9,10], qs:[
   {type:"single", q:{pl:"Kiedy zaczęła się wielka wojna?",de:"Wann begann der Große Krieg?"},
    options:[{t:{pl:"w sierpniu 1409",de:"im August 1409"},ok:1},{t:{pl:"w lipcu 1410",de:"im Juli 1410"},ok:0},{t:{pl:"w lutym 1411",de:"im Februar 1411"},ok:0}],
    tip:{pl:"Wojna: 1409–1411. Bitwa była dopiero w 1410.",de:"Krieg: 1409–1411. Die Schlacht war erst 1410."}},
@@ -366,7 +373,7 @@ const UNITS = [
           de:["Weichselübergang bei Czerwińsk","Vereinigung der polnischen und litauischen Truppen","Grenzübertritt ins Ordensgebiet (9. Juli)","Einnahme von Dąbrówno (13. Juli)","Schlacht bei Grunwald (15. Juli)"]},
    tip:{pl:"Most → połączenie → granica (9.07) → Dąbrówno (13.07) → Grunwald (15.07).",de:"Brücke → Vereinigung → Grenze (9.7.) → Dąbrówno (13.7.) → Grunwald (15.7.)."}}]},
 
- { title:{pl:"Bitwa pod Grunwaldem",de:"Die Schlacht bei Grunwald"}, cards:[10,11,18,19], qs:[
+ { title:{pl:"Bitwa pod Grunwaldem",de:"Die Schlacht bei Grunwald"}, cards:[11,12,19,20], qs:[
   {type:"inputs", q:{pl:"Kiedy była bitwa pod Grunwaldem?",de:"Wann war die Schlacht bei Grunwald?"},
    rows:[{pre:{pl:"dzień:",de:"Tag:"},ans:["15"]},{pre:{pl:"miesiąc (liczba):",de:"Monat (Zahl):"},ans:["7"]},{pre:{pl:"rok:",de:"Jahr:"},ans:["1410"]}],
    tip:{pl:"15.07.1410 – 15 lipca 1410. Tę datę trzeba znać na pamięć!",de:"15.07.1410 – 15. Juli 1410. Dieses Datum musst du auswendig können!"}},
@@ -389,7 +396,7 @@ const UNITS = [
    options:[{t:"Jan Długosz",ok:1},{t:"Jan Matejko",ok:0},{t:"Henryk Sienkiewicz",ok:0}],
    tip:{pl:"Długosz – kronikarz (XV w.), Matejko – malarz, Sienkiewicz – pisarz.",de:"Długosz – Chronist (15. Jh.), Matejko – Maler, Sienkiewicz – Schriftsteller."}}]},
 
- { title:{pl:"Po bitwie i I pokój toruński",de:"Nach der Schlacht und Frieden von Thorn"}, cards:[12,13,14,15,16], qs:[
+ { title:{pl:"Po bitwie i I pokój toruński",de:"Nach der Schlacht und Frieden von Thorn"}, cards:[13,14,15,16,17], qs:[
   {type:"single", q:{pl:"Dlaczego nie zdobyto Malborka?",de:"Warum wurde Marienburg nicht erobert?"},
    options:[{t:{pl:"zamek był silnie umocniony, a oblegający mieli problemy z zaopatrzeniem i chorobami",de:"die Burg war stark befestigt, und die Belagerer hatten Versorgungsprobleme und Krankheiten"},ok:1},{t:{pl:"Krzyżacy od razu się poddali",de:"der Orden gab sofort auf"},ok:0},{t:{pl:"Jagiełło w ogóle nie poszedł pod Malbork",de:"Jagiełło zog gar nicht nach Marienburg"},ok:0}],
    tip:{pl:"Oblężenie trwało od 25 lipca do 19 września 1410 – bez skutku.",de:"Die Belagerung dauerte vom 25. Juli bis 19. September 1410 – ohne Erfolg."}},
@@ -413,7 +420,7 @@ const UNITS = [
    options:[{t:{pl:"Polska odzyskała wszystkie sporne ziemie.",de:"Polen bekam alle umstrittenen Gebiete zurück."},ok:0},{t:{pl:"Wielki sukces wojskowy, ale nie pełne zwycięstwo terytorialne.",de:"Großer militärischer Erfolg, aber kein vollständiger territorialer Sieg."},ok:1},{t:{pl:"Polska przegrała wojnę.",de:"Polen verlor den Krieg."},ok:0}],
    tip:{pl:"Gdańsk i Pomorze Gdańskie zostały przy zakonie.",de:"Danzig und Pommerellen blieben beim Orden."}}]},
 
- { title:{pl:"Co było później i pamięć",de:"Was später kam und Erinnerung"}, cards:[17,20,19], qs:[
+ { title:{pl:"Co było później i pamięć",de:"Was später kam und Erinnerung"}, cards:[18,21,20], qs:[
   {type:"single", q:{pl:"Co zaczęło się w 1454 roku?",de:"Was begann 1454?"},
    options:[{t:{pl:"wojna trzynastoletnia",de:"der Dreizehnjährige Krieg"},ok:1},{t:{pl:"bitwa pod Grunwaldem",de:"die Schlacht bei Grunwald"},ok:0},{t:{pl:"unia w Krewie",de:"die Union von Krewo"},ok:0}],
    tip:{pl:"1454–1466 = 13 lat wojny. Związek Pruski poprosił króla Polski o pomoc.",de:"1454–1466 = 13 Jahre Krieg. Der Preußische Bund bat den polnischen König um Hilfe."}},
@@ -433,7 +440,7 @@ const UNITS = [
    options:[{t:{pl:"dokładna liczba żołnierzy",de:"die genaue Zahl der Soldaten"},ok:1},{t:{pl:"data bitwy",de:"das Datum der Schlacht"},ok:0},{t:{pl:"dlaczego Litwini się wycofali",de:"warum sich die Litauer zurückzogen"},ok:1},{t:{pl:"kto wygrał bitwę",de:"wer die Schlacht gewann"},ok:0},{t:{pl:"dokładne straty",de:"die genauen Verluste"},ok:1}],
    tip:{pl:"Pewne: data, miejsce, zwycięzca, śmierć Ulricha. Niepewne: liczby, straty, odwrót Litwinów.",de:"Sicher: Datum, Ort, Sieger, Tod Ulrichs. Unsicher: Zahlen, Verluste, Rückzug der Litauer."}}]},
 
- { title:{pl:"Nazwy miejsc",de:"Ortsnamen"}, cards:[22], qs:[
+ { title:{pl:"Nazwy miejsc",de:"Ortsnamen"}, cards:[23], qs:[
   {type:"match", q:{pl:"Dopasuj nazwy niemieckie do polskich.",de:"Ordne die deutschen den polnischen Namen zu."},
    terms:{all:["Marienburg","Thorn","Danzig","Tannenberg","Gilgenburg","Elbing","Königsberg","Weichsel"]},
    descs:{all:["Gdańsk","Wisła","Malbork","Dąbrówno","Toruń","Królewiec","Elbląg","Stębark"]},
@@ -445,7 +452,7 @@ const UNITS = [
    answer:["D","F","B","E","A","C"],
    tip:{pl:"Żmudź = Samogitien, Pomorze Gdańskie = Pommerellen, Warmia = Ermland, Inflanty = Livland.",de:"Samogitien = Żmudź, Pommerellen = Pomorze Gdańskie, Ermland = Warmia, Livland = Inflanty."}}]},
 
- { title:{pl:"Oś czasu",de:"Zeitleiste"}, cards:[21], qs:[
+ { title:{pl:"Oś czasu",de:"Zeitleiste"}, cards:[22], qs:[
   {type:"order", q:{pl:"Ułóż wydarzenia od najstarszego.",de:"Ordne die Ereignisse vom ältesten an."},
    items:{pl:["Konrad Mazowiecki sprowadza Krzyżaków","unia w Krewie","powstanie na Żmudzi","bitwa pod Grunwaldem","I pokój toruński","II pokój toruński"],
           de:["Konrad von Masowien holt den Orden","Union von Krewo","Aufstand in Samogitien","Schlacht bei Grunwald","Erster Frieden von Thorn","Zweiter Frieden von Thorn"]},
